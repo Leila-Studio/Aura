@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF7F2">
+<title>Подарочные сертификаты · AURA Beauty &amp; Spa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+:root {
+color-scheme: light;
+--paper: #faf7f2;
+--ink: #2c2623;
+--muted: #68594e;
+--gold: #b89b72;
+--line: #e5d9cb;
+--serif: "Cormorant Garamond", "Times New Roman", serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+margin: 0;
+background: radial-gradient(ellipse at 50% 0, #f1e7db, transparent 34rem), var(--paper);
+color: var(--ink);
+font: 500 15px/1.55 Manrope, system-ui, sans-serif;
+}
+h1, h2, p { margin: 0; }
+h1, h2, legend { font: 700 2.15rem/1 var(--serif); }
+button, input, textarea { font: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid #785737; outline-offset: 4px; }
+
+.shell {
+width: min(100%, 37rem);
+margin: auto;
+padding: max(1.3rem, env(safe-area-inset-top))
+max(1rem, env(safe-area-inset-right))
+max(2.5rem, env(safe-area-inset-bottom))
+max(1rem, env(safe-area-inset-left));
+}
+.hero {
+position: relative;
+isolation: isolate;
+overflow: hidden;
+padding: 1.65rem 1rem 2.35rem;
+border: 1px solid var(--line);
+border-radius: 1.65rem;
+background: linear-gradient(140deg, #fffcf8 32%, #ece0d0);
+box-shadow: 0 12px 30px #49311d0e;
+text-align: center;
+}
+.hero::after {
+content: "";
+position: absolute;
+z-index: -1;
+inset: -35% -28% -60% 48%;
+transform: rotate(28deg);
+background: repeating-radial-gradient(ellipse at 85% 50%,
+transparent 0 12px, #b89b7238 13px, transparent 14px 19px);
+mask-image: linear-gradient(90deg, transparent, #000 65%);
+pointer-events: none;
+}
+.brand { display: flex; flex-direction: column; align-items: center; }
+.wordmark { font: 700 2.2rem/1 var(--serif); letter-spacing: .19em; text-indent: .19em; }
+.brand-detail { font-size: .68rem; font-weight: 800; letter-spacing: .17em; }
+.hero h1 { margin: 1.35rem auto .7rem; max-width: 13ch; font-size: clamp(2.5rem, 9.5vw, 3.65rem); }
+.hero p { margin: auto; max-width: 31ch; color: var(--muted); text-wrap: balance; }
+
+form { display: grid; gap: 1.65rem; margin-top: 1.65rem; }
+fieldset { display: grid; gap: .55rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+legend { margin-bottom: .75rem; padding: 0; }
+.choice { position: relative; display: block; min-width: 0; cursor: pointer; }
+.choice input {
+position: absolute;
+width: 1px;
+height: 1px;
+opacity: 0;
+}
+.option {
+display: grid;
+grid-template-columns: minmax(0, 1fr) auto;
+align-items: center;
+gap: .65rem;
+min-height: 3.2rem;
+padding: .8rem .85rem;
+border: 1px solid var(--line);
+border-radius: 1rem;
+background: #fffcf8;
+transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+.option::after {
+content: "";
+width: 1.1rem;
+height: 1.1rem;
+border: 1px solid #927858;
+border-radius: 50%;
+}
+.choice:active .option, button:active { transform: scale(.985); }
+.choice input:checked + .option { border-color: #9c7d54; background: #f3e8d8; }
+.choice input:checked + .option::after { background: #87663f; box-shadow: inset 0 0 0 3px #f3e8d8; }
+.choice input:focus-visible + .option { outline: 2px solid #785737; outline-offset: 3px; }
+.option-top { display: flex; flex-wrap: wrap; align-items: center; gap: .22rem .6rem; }
+.price { font: 700 1.65rem/1 var(--serif); font-variant-numeric: lining-nums; white-space: nowrap; }
+.tag {
+padding: .17rem .48rem;
+border-radius: 999px;
+background: #e7d5bb;
+color: #503b27;
+font-size: .68rem;
+font-weight: 800;
+}
+.option-name, .option-note { display: block; }
+.option-name { margin-top: .13rem; font-weight: 800; }
+.option-note { color: var(--muted); font-size: .78rem; }
+
+h2 { margin-bottom: .75rem; }
+.certificate {
+position: relative;
+isolation: isolate;
+display: grid;
+justify-items: center;
+align-content: center;
+gap: .45rem;
+min-height: 16rem;
+padding: 1.65rem;
+overflow: hidden;
+border-radius: 1.25rem;
+background: radial-gradient(ellipse at 8% 0, #624b39, #352a25 52%, #2c2623);
+color: #fff7ea;
+text-align: center;
+box-shadow: 0 12px 24px #2c262329;
+}
+.certificate::before, .certificate::after {
+content: "";
+position: absolute;
+z-index: -1;
+pointer-events: none;
+}
+.certificate::before {
+inset: .6rem;
+border: 1px solid var(--gold);
+border-radius: .85rem;
+background: radial-gradient(ellipse at 50% 45%, transparent 40%, #b89b721a);
+}
+.certificate::after {
+inset: .85rem;
+border: 1px solid #b89b725c;
+border-radius: .68rem;
+}
+.certificate .wordmark { font-size: 1.95rem; }
+.certificate .brand-detail, .validity { color: #e1c7a2; }
+.certificate-kind { margin-top: .28rem; font-size: .77rem; }
+.preview-amount {
+max-width: 100%;
+color: #f4dbb7;
+font: 700 clamp(2rem, 9vw, 3.25rem)/1 var(--serif);
+font-variant-numeric: lining-nums;
+overflow-wrap: anywhere;
+}
+.preview-name { min-width: 0; max-width: 100%; font-weight: 700; overflow-wrap: anywhere; }
+.validity { font-size: .75rem; }
+
+.field { display: grid; gap: .35rem; margin-top: .8rem; }
+.field label { font-size: .85rem; font-weight: 800; }
+.field input, .field textarea {
+width: 100%;
+min-height: 3rem;
+padding: .73rem .85rem;
+border: 1px solid #c9b9a7;
+border-radius: .8rem;
+background: #fffcf8;
+color: var(--ink);
+font-size: 1rem;
+}
+.field input::placeholder { color: #78685c; }
+.field textarea { min-height: 5.1rem; resize: vertical; }
+button {
+width: 100%;
+min-height: 3.5rem;
+margin-top: 1rem;
+padding: .7rem 1rem;
+border: 1px solid #3c3028;
+border-radius: .9rem;
+background: #3c3028;
+color: #fff8ec;
+font-weight: 800;
+box-shadow: 0 6px 15px #3c302826;
+cursor: pointer;
+transition: background .18s ease, transform .18s ease;
+}
+@media (hover: hover) {
+.choice:hover .option { border-color: #9c7d54; }
+button:hover { background: #524032; }
+}
+@media (prefers-reduced-motion: reduce) {
+.option, button { transition: none; }
+}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="hero">
+<div class="brand">
+<span class="wordmark">AURA</span>
+<span class="brand-detail">Beauty &amp; Spa</span>
+</div>
+<h1>Подарите заботу, которая точно подойдет</h1>
+<p>Электронный сертификат за 1 минуту — сразу в Telegram или WhatsApp</p>
+</header>
+
+<form id="order">
+<fieldset>
+<legend>Выберите номинал</legend>
+<label class="choice">
+<input type="radio" name="denomination" value="3000">
+<span class="option"><span>
+<span class="price">3&nbsp;000&nbsp;₽</span>
+<span class="option-name">Знакомство со студией</span>
+<span class="option-note">Уход, маникюр или экспресс-массаж</span>
+</span></span>
+</label>
+<label class="choice">
+<input type="radio" name="denomination" value="5000" checked>
+<span class="option"><span>
+<span class="option-top">
+<span class="price">5&nbsp;000&nbsp;₽</span>
+<span class="tag">Хит продаж</span>
+</span>
+<span class="option-name">Идеальный подарок</span>
+</span></span>
+</label>
+<label class="choice">
+<input type="radio" name="denomination" value="10000">
+<span class="option"><span>
+<span class="price">10&nbsp;000&nbsp;₽</span>
+<span class="option-name">День перезагрузки</span>
+<span class="option-note">Полный спа-день и персональное сопровождение</span>
+</span></span>
+</label>
+<label class="choice">
+<input type="radio" name="denomination" value="custom">
+<span class="option"><span class="option-name">Свой номинал</span></span>
+</label>
+<div class="field" id="custom-field" hidden>
+<label for="custom-amount">Сумма в рублях</label>
+<input id="custom-amount" type="number" inputmode="numeric" min="1" step="1" placeholder="Например, 7 500" disabled>
+</div>
+</fieldset>
+
+<section aria-labelledby="preview-title">
+<h2 id="preview-title">Ваш сертификат</h2>
+<div class="certificate">
+<div class="brand">
+<span class="wordmark">AURA</span>
+<span class="brand-detail">Beauty &amp; Spa</span>
+</div>
+<p class="certificate-kind">Подарочный сертификат</p>
+<p class="preview-amount" id="preview-amount">5&nbsp;000&nbsp;₽</p>
+<p class="preview-name" id="preview-name">Анна</p>
+<p class="validity">Действителен 6 месяцев</p>
+</div>
+</section>
+
+<section aria-labelledby="order-title">
+<h2 id="order-title">Оформление</h2>
+<div class="field">
+<label for="recipient">Имя получателя</label>
+<input id="recipient" type="text" placeholder="Анна" maxlength="80" required>
+</div>
+<div class="field">
+<label for="greeting">Короткое поздравление (по желанию)</label>
+<textarea id="greeting" rows="3" maxlength="300"></textarea>
+</div>
+<button type="submit">Оформить сертификат в Telegram</button>
+</section>
+</form>
+</main>
+<script>
+const telegramUrl = "https://t.me/lola_crossfire?text=";
+const form = document.getElementById("order");
+const customField = document.getElementById("custom-field");
+const customAmount = document.getElementById("custom-amount");
+const recipient = document.getElementById("recipient");
+const greeting = document.getElementById("greeting");
+const previewAmount = document.getElementById("preview-amount");
+const previewName = document.getElementById("preview-name");
+const rubles = new Intl.NumberFormat("ru-RU");
+
+function updatePreview() {
+const denomination = form.elements.denomination.value;
+const isCustom = denomination === "custom";
+customField.hidden = !isCustom;
+customAmount.disabled = !isCustom;
+customAmount.required = isCustom;
+
+const customValue = customAmount.valueAsNumber;
+const validCustomValue = Number.isSafeInteger(customValue) && customValue > 0;
+customAmount.setCustomValidity(
+isCustom && customAmount.value && !validCustomValue
+? "Введите положительную сумму в целых рублях."
+: ""
+);
+
+const amount = isCustom ? customValue : Number(denomination);
+previewAmount.textContent = isCustom && !validCustomValue
+? "— ₽"
+: rubles.format(amount) + "\u00a0₽";
+
+const name = recipient.value.trim();
+recipient.setCustomValidity(
+recipient.value && !name ? "Введите имя получателя." : ""
+);
+previewName.textContent = name || "Анна";
+}
+
+form.addEventListener("input", updatePreview);
+form.addEventListener("change", updatePreview);
+window.addEventListener("pageshow", updatePreview);
+
+form.addEventListener("submit", (event) => {
+event.preventDefault();
+updatePreview();
+if (!form.reportValidity()) return;
+
+const denomination = form.elements.denomination.value;
+const amount = denomination === "custom" ? customAmount.valueAsNumber : Number(denomination);
+const name = recipient.value.trim();
+const wish = greeting.value.trim();
+let message = `Здравствуйте! Хочу оформить подарочный сертификат AURA на сумму ${rubles.format(amount)} ₽ для ${name}.`;
+if (wish) message += ` Поздравление: ${wish}`;
+
+window.location.assign(telegramUrl + encodeURIComponent(message));
+});
+
+updatePreview();
+</script>
+</body>
+</html>
